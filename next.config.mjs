@@ -49,6 +49,11 @@ function versies() {
   } catch {
     /* niet in deze werkplaats */
   }
+  try {
+    uit["verkenner-windows"] = readFileSync(join(wortel, "oa-adapters", "verkenner-windows", "versie.txt"), "utf8").trim();
+  } catch {
+    /* niet in deze werkplaats */
+  }
   return uit;
 }
 

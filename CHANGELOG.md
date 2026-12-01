@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.17.3 — 2026-12-01
+
+- **Verkenner (Windows)**: de download `/verkenner/oa-verkenner-windows.zip` met het adres van deze omgeving in `instellingen.json`. De versie staat in `versies.json` als `verkenner-windows` en bij de installeerbare onderdelen; `verkenner` (Nemo) staat er nu ook los in, voor de downloadpagina.
+
 ## 0.17.2 — 2026-12-01
 
 - Routes `objecten/:id/onderdelen` (lezen), `objecten/:id/onderdeel-van` en `objecten/:id/classificatie/volgen` (vastleggen). Ontwerp: `oa-uitrol/docs/ontwerp/aggregaties.md`.

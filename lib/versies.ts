@@ -45,6 +45,11 @@ export function installeerbaar(): Onderdeel[] {
       versie: gebouwd["verkenner"] ?? "onbekend",
       toelichting: "Office Assistent in Nemo. Je eigen versie: oa-verkenner --versie; is die lager, download en installeer opnieuw.",
     },
+    {
+      naam: "Verkenner (Windows)",
+      versie: gebouwd["verkenner-windows"] ?? "onbekend",
+      toelichting: "Office Assistent naast de Windows Verkenner. Je eigen versie staat in %LOCALAPPDATA%\\OfficeAssistent\\app\\versie.txt; is die lager, download en installeer opnieuw.",
+    },
   ];
 }
 

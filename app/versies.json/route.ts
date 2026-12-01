@@ -7,9 +7,16 @@ export const dynamic = "force-dynamic";
  * niets geheims in): de downloadpagina op office.<domein> toont ze.
  */
 export async function GET() {
-  const [manifest, extensie] = installeerbaar();
+  const [manifest, extensie, verkenner, verkennerWindows] = installeerbaar();
   return Response.json(
-    { manifest: manifest!.versie, extensie: extensie!.versie, installeerbaar: installeerbaar(), server: await opDeServer() },
+    {
+      manifest: manifest!.versie,
+      extensie: extensie!.versie,
+      verkenner: verkenner!.versie,
+      "verkenner-windows": verkennerWindows!.versie,
+      installeerbaar: installeerbaar(),
+      server: await opDeServer(),
+    },
     { headers: { "access-control-allow-origin": "*", "cache-control": "no-store" } },
   );
 }
