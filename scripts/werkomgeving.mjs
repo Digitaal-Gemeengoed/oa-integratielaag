@@ -1,5 +1,5 @@
 // Kopieert de gebouwde pagina's van oa-adapters (demo-werkomgeving, Word,
-// Collabora, LibreOffice) naar public/, zodat de integratielaag ze uitlevert
+// Collabora, LibreOffice, verkenner) naar public/, zodat de integratielaag ze uitlevert
 // op hetzelfde adres als de API. Moet vóór `next build`.
 // Gebruik: node scripts/werkomgeving.mjs <pad naar oa-adapters/dist/web>
 import { cp, rm, access, readdir } from "node:fs/promises";

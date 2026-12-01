@@ -40,6 +40,11 @@ export function installeerbaar(): Onderdeel[] {
       versie: gebouwd["libreoffice-extensie"] ?? "onbekend",
       toelichting: "Writer, Calc en Impress. Je ziet je eigen versie in LibreOffice bij Extra → Extensiebeheer; is die lager, installeer dan opnieuw.",
     },
+    {
+      naam: "Verkenner (Nemo, Linux)",
+      versie: gebouwd["verkenner"] ?? "onbekend",
+      toelichting: "Office Assistent in Nemo. Je eigen versie: oa-verkenner --versie; is die lager, download en installeer opnieuw.",
+    },
   ];
 }
 

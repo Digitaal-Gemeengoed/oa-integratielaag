@@ -42,6 +42,11 @@ function versies() {
     const d = readFileSync(join(wortel, "oa-adapters", "libreoffice-extensie", "description.xml"), "utf8");
     uit["libreoffice-extensie"] = /<version value="([^"]+)"/.exec(d)?.[1];
   } catch {
+    /* niet in de werkplaats */
+  }
+  try {
+    uit["verkenner"] = readFileSync(join(wortel, "oa-adapters", "verkenner-linux", "versie.txt"), "utf8").trim();
+  } catch {
     /* niet in deze werkplaats */
   }
   return uit;
@@ -61,6 +66,8 @@ const nextConfig = {
       { source: "/werkomgeving", destination: "/werkomgeving/index.html" },
       { source: "/collabora", destination: "/collabora/index.html" },
       { source: "/libreoffice", destination: "/libreoffice/index.html" },
+      // De assistent in de verkenner (oa-verkenner, Nemo op Linux).
+      { source: "/verkenner", destination: "/verkenner/index.html" },
       // Proef: Collabora met de assistent als extensie (oa-adapters/collabora-extensie).
       { source: "/collabora-proef", destination: "/collabora-proef/index.html" },
       { source: "/collabora-extensie", destination: "/collabora-extensie/index.html" },
