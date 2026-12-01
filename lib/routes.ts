@@ -89,6 +89,15 @@ export const VASTLEGGEND: Route[] = [
     pad: (m) => `/objecten/${m[1]}/onleesbaar`,
     rol: "beheerder",
   },
+  // Een persoonlijk stuk vernietigen (de maker; het platform toetst dat het persoonlijk is en van jou).
+  { methode: "POST", patroon: new RegExp(`^objecten/${ID}/vernietigen$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/vernietigen` },
+  {
+    methode: "POST",
+    patroon: new RegExp(`^objecten/${ID}/versies/([0-9]{1,6})/vernietigen$`),
+    doel: "platform",
+    pad: (m) => `/objecten/${m[1]}/versies/${m[2]}/vernietigen`,
+  },
+  { methode: "POST", patroon: new RegExp(`^objecten/${ID}/legal-hold$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/legal-hold`, rol: "beheerder" },
 ];
 
 export function zoek(lijst: Route[], methode: string, pad: string): { route: Route; m: RegExpMatchArray } | null {

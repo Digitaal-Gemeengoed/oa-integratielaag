@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.17.1 — 2026-12-01
+
+- Vastleggende routes `objecten/:id/vernietigen`, `objecten/:id/versies/:n/vernietigen` en `objecten/:id/legal-hold` (de laatste voor informatiebeheer, rol beheerder). Ontwerp: `oa-uitrol/docs/ontwerp/vernietigen.md`.
+- oa-contract 0.16.1, oa-paneel 0.24.3, oa-adapters 0.29.0 (verkenner 0.5.0; via de werkplaats).
+
 ## 0.17.0 — 2026-12-01
 
 - **Verkenner (Nemo, Linux)**: de pagina `/verkenner` voor het assistentvenster, en de download `/verkenner/oa-verkenner.zip` met het adres van deze omgeving in `instellingen.json` (de scripts blijven uitvoerbaar). De versie staat in `versies.json` als `verkenner` en bij de installeerbare onderdelen.
