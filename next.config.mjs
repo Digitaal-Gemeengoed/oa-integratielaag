@@ -50,6 +50,12 @@ function versies() {
     /* niet in deze werkplaats */
   }
   try {
+    const i = readFileSync(join(wortel, "oa-adapters", "nextcloud-app", "officeassistent", "appinfo", "info.xml"), "utf8");
+    uit["nextcloud"] = /<version>([0-9.]+)<\/version>/.exec(i)?.[1];
+  } catch {
+    /* niet in deze werkplaats */
+  }
+  try {
     uit["verkenner-windows"] = readFileSync(join(wortel, "oa-adapters", "verkenner-windows", "versie.txt"), "utf8").trim();
   } catch {
     /* niet in deze werkplaats */
@@ -85,9 +91,13 @@ const nextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "same-origin" },
-          // Niemand mag deze pagina's in een iframe zetten, behalve wij zelf...
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
         ],
+      },
+      {
+        // Niemand mag deze pagina's in een iframe zetten, behalve wij zelf...
+        // (/verkenner: zie proxy.ts, voor Nextcloud en SharePoint; het adres staat in OA_SAMENWERK)
+        source: "/((?!verkenner(?:/|$)).*)",
+        headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'self'" }],
       },
       {
         // ...en Word voor het web: dat toont het takenvenster in een iframe.

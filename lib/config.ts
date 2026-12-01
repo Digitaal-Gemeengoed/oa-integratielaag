@@ -19,4 +19,14 @@ export const config = {
   dienstenUrl: () => nodig("DIENSTEN_URL"),
   dienstenSleutel: () => nodig("DIENSTEN_DIENSTSLEUTEL"),
   sessieUren: Number(process.env.OA_SESSIE_UREN ?? 8),
+  /**
+   * Samenwerkomgevingen die de pagina /verkenner in een iframe mogen tonen
+   * (Nextcloud, SharePoint): adressen gescheiden door spaties of komma's, zoals
+   * "https://cloud.haarlem.nl https://*.sharepoint.com". Leeg: alleen wij zelf.
+   */
+  samenwerkAdressen: (): string[] =>
+    (process.env.OA_SAMENWERK ?? "")
+      .split(/[\s,]+/)
+      .map((a) => a.trim().replace(/\/$/, ""))
+      .filter((a) => /^https?:\/\/(\*\.)?[a-z0-9.-]+(:\d+)?$/i.test(a)),
 };

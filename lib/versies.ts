@@ -50,6 +50,11 @@ export function installeerbaar(): Onderdeel[] {
       versie: gebouwd["verkenner-windows"] ?? "onbekend",
       toelichting: "Office Assistent naast de Windows Verkenner. Je eigen versie staat in %LOCALAPPDATA%\\OfficeAssistent\\app\\versie.txt; is die lager, download en installeer opnieuw.",
     },
+    {
+      naam: "Nextcloud-app",
+      versie: gebouwd["nextcloud"] ?? "onbekend",
+      toelichting: "Voor de beheerder van een Nextcloud (33 en nieuwer). De versie staat in Nextcloud bij Apps; is die lager, pak de nieuwe uit over de oude en voer occ upgrade uit.",
+    },
   ];
 }
 

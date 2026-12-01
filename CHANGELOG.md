@@ -1,5 +1,12 @@
 # Wijzigingen
 
+## 0.18.0 — 2026-12-01
+
+- **Nextcloud:**
+  - De download `/nextcloud/officeassistent.tar.gz`: de app voor Bestanden, met het adres van deze omgeving in `instellingen.json` (`lib/tar.ts`).
+  - De versie staat in `versies.json` als `nextcloud` en bij de installeerbare onderdelen.
+- **`OA_SAMENWERK`:** de adressen van Nextcloud (en straks SharePoint) die `/verkenner` in een iframe mogen tonen (`frame-ancestors`, gelezen tijdens het draaien in `proxy.ts`). Alle andere pagina's blijven `frame-ancestors 'self'`.
+
 ## 0.17.3 — 2026-12-01
 
 - **Verkenner (Windows)**: de download `/verkenner/oa-verkenner-windows.zip` met het adres van deze omgeving in `instellingen.json`. De versie staat in `versies.json` als `verkenner-windows` en bij de installeerbare onderdelen; `verkenner` (Nemo) staat er nu ook los in, voor de downloadpagina.
