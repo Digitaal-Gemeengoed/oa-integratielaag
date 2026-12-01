@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.17.2 — 2026-12-01
+
+- Routes `objecten/:id/onderdelen` (lezen), `objecten/:id/onderdeel-van` en `objecten/:id/classificatie/volgen` (vastleggen). Ontwerp: `oa-uitrol/docs/ontwerp/aggregaties.md`.
+- oa-contract 0.16.2, oa-paneel 0.24.4, oa-adapters 0.30.0 (verkenner 0.6.0; via de werkplaats).
+
 ## 0.17.1 — 2026-12-01
 
 - Vastleggende routes `objecten/:id/vernietigen`, `objecten/:id/versies/:n/vernietigen` en `objecten/:id/legal-hold` (de laatste voor informatiebeheer, rol beheerder). Ontwerp: `oa-uitrol/docs/ontwerp/vernietigen.md`.

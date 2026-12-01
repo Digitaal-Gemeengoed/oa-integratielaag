@@ -26,6 +26,7 @@ export const LEZEND: Route[] = [
   { methode: "GET", patroon: new RegExp(`^objecttypen/${NAAM}$`), doel: "platform", pad: (m) => `/objecttypen/${m[1]}`, metQuery: true },
   { methode: "GET", patroon: new RegExp(`^objecten/${ID}$`), doel: "platform", pad: (m) => `/objecten/${m[1]}` },
   { methode: "GET", patroon: new RegExp(`^objecten/${ID}/gebeurtenissen$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/gebeurtenissen` },
+  { methode: "GET", patroon: new RegExp(`^objecten/${ID}/onderdelen$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/onderdelen` },
   { methode: "GET", patroon: new RegExp(`^objecten/${ID}/pii$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/pii` },
   {
     methode: "GET",
@@ -98,6 +99,8 @@ export const VASTLEGGEND: Route[] = [
     pad: (m) => `/objecten/${m[1]}/versies/${m[2]}/vernietigen`,
   },
   { methode: "POST", patroon: new RegExp(`^objecten/${ID}/legal-hold$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/legal-hold`, rol: "beheerder" },
+  { methode: "POST", patroon: new RegExp(`^objecten/${ID}/onderdeel-van$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/onderdeel-van` },
+  { methode: "POST", patroon: new RegExp(`^objecten/${ID}/classificatie/volgen$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/classificatie/volgen` },
 ];
 
 export function zoek(lijst: Route[], methode: string, pad: string): { route: Route; m: RegExpMatchArray } | null {
