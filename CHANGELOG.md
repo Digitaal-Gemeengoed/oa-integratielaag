@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.19.0 — 2026-12-02
+
+- Doorgeven naar het platform: procedures, procedure, objecten/:id/procedure, taken, werkgroepen en medewerkers (lezen); procedures, procedures/:id/:actie, taken en taken/:id (vastleggen). Met de module Workflow (oa-adapters 0.36.0).
+
 ## 0.18.0 — 2026-12-01
 
 - **Nextcloud:**

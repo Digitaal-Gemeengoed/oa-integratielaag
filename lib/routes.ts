@@ -27,6 +27,13 @@ export const LEZEND: Route[] = [
   { methode: "GET", patroon: new RegExp(`^objecten/${ID}$`), doel: "platform", pad: (m) => `/objecten/${m[1]}` },
   { methode: "GET", patroon: new RegExp(`^objecten/${ID}/gebeurtenissen$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/gebeurtenissen` },
   { methode: "GET", patroon: new RegExp(`^objecten/${ID}/onderdelen$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/onderdelen` },
+  // Procedures (Woo-verzoek), taken en werkgroepen (OA-ontwerp woo).
+  { methode: "GET", patroon: /^procedures$/, doel: "platform", pad: () => "/procedures", metQuery: true },
+  { methode: "GET", patroon: new RegExp(`^procedures/${ID}$`), doel: "platform", pad: (m) => `/procedures/${m[1]}` },
+  { methode: "GET", patroon: new RegExp(`^objecten/${ID}/procedure$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/procedure` },
+  { methode: "GET", patroon: /^taken$/, doel: "platform", pad: () => "/taken", metQuery: true },
+  { methode: "GET", patroon: /^werkgroepen$/, doel: "platform", pad: () => "/werkgroepen" },
+  { methode: "GET", patroon: /^medewerkers$/, doel: "platform", pad: () => "/medewerkers" },
   { methode: "GET", patroon: new RegExp(`^objecten/${ID}/pii$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/pii` },
   {
     methode: "GET",
@@ -100,6 +107,15 @@ export const VASTLEGGEND: Route[] = [
   },
   { methode: "POST", patroon: new RegExp(`^objecten/${ID}/legal-hold$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/legal-hold`, rol: "beheerder" },
   { methode: "POST", patroon: new RegExp(`^objecten/${ID}/onderdeel-van$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/onderdeel-van` },
+  { methode: "POST", patroon: /^procedures$/, doel: "platform", pad: () => "/procedures" },
+  {
+    methode: "POST",
+    patroon: new RegExp(`^procedures/${ID}/(stap|verdagen|opschorten|hervatten|besluit|afronden|wijzigen)$`),
+    doel: "platform",
+    pad: (m) => `/procedures/${m[1]}/${m[2]}`,
+  },
+  { methode: "POST", patroon: /^taken$/, doel: "platform", pad: () => "/taken" },
+  { methode: "POST", patroon: new RegExp(`^taken/${ID}$`), doel: "platform", pad: (m) => `/taken/${m[1]}` },
   { methode: "POST", patroon: new RegExp(`^objecten/${ID}/classificatie/volgen$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/classificatie/volgen` },
 ];
 
