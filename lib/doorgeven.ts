@@ -23,7 +23,7 @@ function kopregels(w: WieBenIk, sleutel: string): Record<string, string> {
 
 function doorsturen(r: Response): Response {
   const h = new Headers();
-  for (const k of ["content-type", "x-oa-formaat"]) {
+  for (const k of ["content-type", "x-oa-formaat", "content-disposition"]) {
     const v = r.headers.get(k);
     if (v) h.set(k, v);
   }

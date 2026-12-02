@@ -34,6 +34,9 @@ export const LEZEND: Route[] = [
   { methode: "GET", patroon: /^taken$/, doel: "platform", pad: () => "/taken", metQuery: true },
   { methode: "GET", patroon: /^werkgroepen$/, doel: "platform", pad: () => "/werkgroepen" },
   { methode: "GET", patroon: /^medewerkers$/, doel: "platform", pad: () => "/medewerkers" },
+  // Woo, fase 2: de stukken van het dossier met hun beoordeling, en de inventarislijst (?formaat=csv|html).
+  { methode: "GET", patroon: new RegExp(`^procedures/${ID}/stukken$`), doel: "platform", pad: (m) => `/procedures/${m[1]}/stukken` },
+  { methode: "GET", patroon: new RegExp(`^procedures/${ID}/inventaris$`), doel: "platform", pad: (m) => `/procedures/${m[1]}/inventaris`, metQuery: true },
   { methode: "GET", patroon: new RegExp(`^objecten/${ID}/pii$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/pii` },
   {
     methode: "GET",
@@ -116,6 +119,8 @@ export const VASTLEGGEND: Route[] = [
   },
   { methode: "POST", patroon: /^taken$/, doel: "platform", pad: () => "/taken" },
   { methode: "POST", patroon: new RegExp(`^taken/${ID}$`), doel: "platform", pad: (m) => `/taken/${m[1]}` },
+  { methode: "PUT", patroon: new RegExp(`^procedures/${ID}/stukken/${ID}$`), doel: "platform", pad: (m) => `/procedures/${m[1]}/stukken/${m[2]}` },
+  { methode: "POST", patroon: new RegExp(`^procedures/${ID}/stukken/${ID}/bevestigen$`), doel: "platform", pad: (m) => `/procedures/${m[1]}/stukken/${m[2]}/bevestigen` },
   { methode: "POST", patroon: new RegExp(`^objecten/${ID}/classificatie/volgen$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/classificatie/volgen` },
 ];
 
