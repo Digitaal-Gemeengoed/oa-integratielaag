@@ -1,5 +1,13 @@
 # Wijzigingen
 
+## 0.21.0 — 2026-12-02
+
+- Centrale zoekindex van de gemeente (`OA_ZOEKBRONNEN`): Apache OpenSearch en Apache Solr, met een veldtoewijzing per bron.
+  - Treffers met een identificatie worden in het register bevestigd (met de rechten van de medewerker); treffers zonder alleen als de bron dat toestaat.
+  - Fragmenten worden ontsmet, en een bron die faalt, houdt de rest niet tegen.
+  - Route: `GET /api/lees/zoeken/centraal`.
+- Doorgeven: verwijzingen (opnemen, intrekken, toch opnemen) en zoekslagen.
+
 ## 0.20.0 — 2026-12-02
 
 - Doorgeven naar het platform: de stukken van een behandeling, de inventarislijst (csv of html), een beoordeling opslaan en bevestigen. Ook `content-disposition` wordt doorgegeven.

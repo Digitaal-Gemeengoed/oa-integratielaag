@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { behandel, Weigering } from "./antwoord";
-import { naarDiensten, naarPlatform } from "./doorgeven";
+import { naarDiensten, naarPlatform, platformVraag } from "./doorgeven";
+import { leesZoekbronnen, zoekCentraal } from "./zoekbronnen";
 import { toetsDelegatie, toetsHerkomst, wieBeltEr } from "./identiteit";
 import { LEZEND, VASTLEGGEND, zoek } from "./routes";
 
@@ -27,6 +28,18 @@ export function ingang(soort: "lezend" | "vastleggend") {
           return naarDiensten(req, wie, doelpad);
         case "platform":
           return naarPlatform(req, wie, doelpad);
+        case "zoekbronnen": {
+          const tekst = (req.nextUrl.searchParams.get("tekst") ?? "").trim().slice(0, 300);
+          if (tekst.length < 2) throw new Weigering(400, "verzoek-ongeldig", "Zoek op ten minste twee tekens.");
+          const aantal = Math.min(Math.max(Number(req.nextUrl.searchParams.get("aantal")) || 20, 1), 50);
+          const { bronnen } = leesZoekbronnen();
+          // Bevestigen in het register, met de rechten van de medewerker: wat hij daar niet ziet, valt weg.
+          const bevestig = async (ids: string[]) => {
+            const ok = await Promise.all(ids.map((id) => platformVraag(wie, `/objecten/${id}`).then((r) => r.ok, () => false)));
+            return new Set(ids.filter((_, i) => ok[i]));
+          };
+          return NextResponse.json(await zoekCentraal(bronnen, tekst, aantal, bevestig), { headers: { "cache-control": "no-store" } });
+        }
       }
     });
 }

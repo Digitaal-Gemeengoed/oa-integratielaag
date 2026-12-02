@@ -8,7 +8,7 @@
 export interface Route {
   methode: "GET" | "POST" | "PUT";
   patroon: RegExp;
-  doel: "platform" | "diensten" | "zelf";
+  doel: "platform" | "diensten" | "zelf" | "zoekbronnen";
   /** Pad bij het doel, uit de delen van het patroon. */
   pad: (m: RegExpMatchArray) => string;
   rol?: "medewerker" | "beheerder" | "vrijgever";
@@ -34,6 +34,7 @@ export const LEZEND: Route[] = [
   { methode: "GET", patroon: /^taken$/, doel: "platform", pad: () => "/taken", metQuery: true },
   { methode: "GET", patroon: /^werkgroepen$/, doel: "platform", pad: () => "/werkgroepen" },
   { methode: "GET", patroon: /^medewerkers$/, doel: "platform", pad: () => "/medewerkers" },
+  { methode: "GET", patroon: new RegExp(`^procedures/${ID}/zoekslagen$`), doel: "platform", pad: (m) => `/procedures/${m[1]}/zoekslagen` },
   // Woo, fase 2: de stukken van het dossier met hun beoordeling, en de inventarislijst (?formaat=csv|html).
   { methode: "GET", patroon: new RegExp(`^procedures/${ID}/stukken$`), doel: "platform", pad: (m) => `/procedures/${m[1]}/stukken` },
   { methode: "GET", patroon: new RegExp(`^procedures/${ID}/inventaris$`), doel: "platform", pad: (m) => `/procedures/${m[1]}/inventaris`, metQuery: true },
@@ -56,6 +57,8 @@ export const LEZEND: Route[] = [
   { methode: "POST", patroon: /^anonimiseren$/, doel: "diensten", pad: () => "/anonimiseren" },
   { methode: "POST", patroon: /^anonimiseren\/toepassen$/, doel: "diensten", pad: () => "/anonimiseren/toepassen" },
   { methode: "GET", patroon: /^zoeken$/, doel: "platform", pad: () => "/zoeken", metQuery: true },
+  // De centrale zoekindex van de gemeente (OpenSearch, Solr; OA_ZOEKBRONNEN), bevestigd in het register.
+  { methode: "GET", patroon: /^zoeken\/centraal$/, doel: "zoekbronnen", pad: () => "" },
   { methode: "GET", patroon: /^classificatie$/, doel: "platform", pad: () => "/classificatie", metQuery: true },
   // Hoe andere stukken in dezelfde zaak of hetzelfde dossier zijn geclassificeerd: klassen en aantallen.
   { methode: "GET", patroon: new RegExp(`^objecten/${ID}/zaakclassificatie$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/zaakclassificatie` },
@@ -119,6 +122,10 @@ export const VASTLEGGEND: Route[] = [
   },
   { methode: "POST", patroon: /^taken$/, doel: "platform", pad: () => "/taken" },
   { methode: "POST", patroon: new RegExp(`^taken/${ID}$`), doel: "platform", pad: (m) => `/taken/${m[1]}` },
+  // Woo, fase 3: stukken van elders opnemen (verwijzing naar een vaste versie), intrekken, toch opnemen; de zoekslag.
+  { methode: "POST", patroon: new RegExp(`^procedures/${ID}/verwijzingen$`), doel: "platform", pad: (m) => `/procedures/${m[1]}/verwijzingen` },
+  { methode: "POST", patroon: new RegExp(`^procedures/${ID}/verwijzingen/${ID}/(intrekken|opnemen)$`), doel: "platform", pad: (m) => `/procedures/${m[1]}/verwijzingen/${m[2]}/${m[3]}` },
+  { methode: "POST", patroon: new RegExp(`^procedures/${ID}/zoekslagen$`), doel: "platform", pad: (m) => `/procedures/${m[1]}/zoekslagen` },
   { methode: "PUT", patroon: new RegExp(`^procedures/${ID}/stukken/${ID}$`), doel: "platform", pad: (m) => `/procedures/${m[1]}/stukken/${m[2]}` },
   { methode: "POST", patroon: new RegExp(`^procedures/${ID}/stukken/${ID}/bevestigen$`), doel: "platform", pad: (m) => `/procedures/${m[1]}/stukken/${m[2]}/bevestigen` },
   { methode: "POST", patroon: new RegExp(`^objecten/${ID}/classificatie/volgen$`), doel: "platform", pad: (m) => `/objecten/${m[1]}/classificatie/volgen` },

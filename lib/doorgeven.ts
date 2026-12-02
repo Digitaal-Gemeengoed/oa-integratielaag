@@ -39,6 +39,11 @@ function doorsturen(r: Response): Response {
   return new Response(r.body, { status: r.status, headers: h });
 }
 
+/** Een eigen vraag aan het platform, namens de medewerker (zonder het verzoek door te geven). */
+export function platformVraag(w: WieBenIk, pad: string): Promise<Response> {
+  return fetch(`${config.platformUrl()}${pad}`, { headers: kopregels(w, config.platformSleutel()), signal: AbortSignal.timeout(10000) });
+}
+
 /** Naar de Object Service van het platform. */
 export async function naarPlatform(req: NextRequest, w: WieBenIk, pad: string, methode = req.method): Promise<Response> {
   const r = await fetch(`${config.platformUrl()}${pad}`, {
