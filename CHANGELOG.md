@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.21.1 — 2026-12-15
+
+- Een te groot bestand gaf "De assistent kan de server nu niet bereiken" (503). Nu een 413 met de grootte en de grens: *Dit bestand is te groot om vast te leggen (ongeveer 26 MB). De grens is 25 MB per bestand.*
+- De grens volgt `MAX_INHOUD_BYTES`, net als het platform (standaard 25 MB per bestand). De ingang hield verzoeken boven 30 MB tegen; met het bestand in base64 en de tekst erbij liepen pdf's vanaf ongeveer 20 MB daar al op vast, ruim onder de grens van het platform.
+
 ## 0.21.0 — 2026-12-02
 
 - Centrale zoekindex van de gemeente (`OA_ZOEKBRONNEN`): Apache OpenSearch en Apache Solr, met een veldtoewijzing per bron.

@@ -2,13 +2,23 @@ import type { NextRequest } from "next/server";
 import type { WieBenIk } from "@digitaalgemeengoed/oa-contract";
 import { config } from "./config";
 import { naarActor } from "./identiteit";
+import { Weigering } from "./antwoord";
 
-const MAX_BODY = 30 * 1024 * 1024;
+// Dezelfde grens als het platform (MAX_INHOUD_BYTES, standaard 25 MB per
+// bestand). Een verzoek draagt het bestand in base64 (×4/3) en soms ook de
+// weergave (html, of de tekst van een pdf): het platform laat daarom 2,8 keer
+// de grens toe, en deze ingang ook. Wat groter is, krijgt een duidelijke
+// melding (413) en niet "niet bereikbaar".
+const MAX_INHOUD = Number(process.env.MAX_INHOUD_BYTES ?? 25 * 1024 * 1024);
+const MAX_BODY = Math.ceil(MAX_INHOUD * 2.8) + 65536;
+const mb = (n: number) => `${Math.round(n / (1024 * 1024))} MB`;
 
 async function body(req: NextRequest): Promise<string | undefined> {
   if (req.method === "GET" || req.method === "HEAD") return undefined;
   const lengte = Number(req.headers.get("content-length") ?? 0);
-  if (lengte > MAX_BODY) throw new Error("verzoek te groot");
+  if (lengte > MAX_BODY) {
+    throw new Weigering(413, "inhoud-te-groot", `Dit bestand is te groot om vast te leggen (ongeveer ${mb((lengte * 3) / 4)}). De grens is ${mb(MAX_INHOUD)} per bestand.`);
+  }
   return await req.text();
 }
 
@@ -46,20 +56,22 @@ export function platformVraag(w: WieBenIk, pad: string): Promise<Response> {
 
 /** Naar de Object Service van het platform. */
 export async function naarPlatform(req: NextRequest, w: WieBenIk, pad: string, methode = req.method): Promise<Response> {
+  const lijf = await body(req);
   const r = await fetch(`${config.platformUrl()}${pad}`, {
     method: methode,
     headers: kopregels(w, config.platformSleutel()),
-    body: await body(req),
+    body: lijf,
   });
   return doorsturen(r);
 }
 
 /** Naar de assistent-services (lezende ingang). */
 export async function naarDiensten(req: NextRequest, w: WieBenIk, pad: string): Promise<Response> {
+  const lijf = await body(req);
   const r = await fetch(`${config.dienstenUrl()}${pad}`, {
     method: "POST",
     headers: kopregels(w, config.dienstenSleutel()),
-    body: await body(req),
+    body: lijf,
   });
   return doorsturen(r);
 }
