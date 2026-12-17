@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.22.0 — 2026-12-17
+
+- Samen bewerken (RTC 0.1): `POST /api/lees/samenwerken/kaartje` met `{ object, modus? }` geeft een kort geldig kaartje (60 s) voor de samenwerkdienst (oa-samenwerken), ondertekend met `SAMENWERKEN_SLEUTEL`. Het kaartje noemt object, gemeente, medewerker en recht: wie het object mag lezen en medewerker is, schrijft mee; een vergrendeld stuk alleen lezen. Het antwoord geeft ook het adres van de dienst (`SAMENWERKEN_ADRES`, standaard `/samenwerken`). Zonder sleutel: 503, samen bewerken staat uit.
+
 ## 0.21.1 — 2026-12-15
 
 - Een te groot bestand gaf "De assistent kan de server nu niet bereiken" (503). Nu een 413 met de grootte en de grens: *Dit bestand is te groot om vast te leggen (ongeveer 26 MB). De grens is 25 MB per bestand.*

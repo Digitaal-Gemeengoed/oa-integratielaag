@@ -4,6 +4,7 @@ import { naarDiensten, naarPlatform, platformVraag } from "./doorgeven";
 import { leesZoekbronnen, zoekCentraal } from "./zoekbronnen";
 import { toetsDelegatie, toetsHerkomst, wieBeltEr } from "./identiteit";
 import { LEZEND, VASTLEGGEND, zoek } from "./routes";
+import { kaartjeVoor } from "./samenwerken";
 
 /** Eén afhandeling voor beide ingangen; de witte lijst bepaalt wat kan. */
 export function ingang(soort: "lezend" | "vastleggend") {
@@ -28,6 +29,11 @@ export function ingang(soort: "lezend" | "vastleggend") {
           return naarDiensten(req, wie, doelpad);
         case "platform":
           return naarPlatform(req, wie, doelpad);
+        case "samenwerken": {
+          const verzoek = await req.json().catch(() => ({}));
+          const uit = await kaartjeVoor(wie, verzoek, (id) => platformVraag(wie, `/objecten/${id}`));
+          return NextResponse.json({ ...uit, adres: process.env.SAMENWERKEN_ADRES ?? "/samenwerken" }, { headers: { "cache-control": "no-store" } });
+        }
         case "zoekbronnen": {
           const tekst = (req.nextUrl.searchParams.get("tekst") ?? "").trim().slice(0, 300);
           if (tekst.length < 2) throw new Weigering(400, "verzoek-ongeldig", "Zoek op ten minste twee tekens.");

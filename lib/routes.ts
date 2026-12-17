@@ -8,7 +8,7 @@
 export interface Route {
   methode: "GET" | "POST" | "PUT";
   patroon: RegExp;
-  doel: "platform" | "diensten" | "zelf" | "zoekbronnen";
+  doel: "platform" | "diensten" | "zelf" | "zoekbronnen" | "samenwerken";
   /** Pad bij het doel, uit de delen van het patroon. */
   pad: (m: RegExpMatchArray) => string;
   rol?: "medewerker" | "beheerder" | "vrijgever";
@@ -21,6 +21,8 @@ const NAAM = "([a-z][a-z0-9-]{1,60})";
 
 export const LEZEND: Route[] = [
   { methode: "GET", patroon: /^wie-ben-ik$/, doel: "zelf", pad: () => "" },
+  // Samen bewerken (RTC 0.1): een kort geldig kaartje voor de samenwerkdienst.
+  { methode: "POST", patroon: /^samenwerken\/kaartje$/, doel: "samenwerken", pad: () => "" },
   { methode: "GET", patroon: /^objecttypen$/, doel: "platform", pad: () => "/objecttypen" },
   // Met ?versie=n: de versie waarmee een stuk is vastgelegd (een gemeente kan intussen een nieuwer metadatamodel hebben).
   { methode: "GET", patroon: new RegExp(`^objecttypen/${NAAM}$`), doel: "platform", pad: (m) => `/objecttypen/${m[1]}`, metQuery: true },
